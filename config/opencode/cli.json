@@ -8,8 +8,14 @@
     "agent.cycle": "tab",
     "diff.open": "<leader>d",
     "session.fork": "<leader>f",
+    "session.aside": "<leader>a",
+    "session.verbosity.cycle": "<leader>v",
     "session.page.up": "ctrl+u",
-    "session.page.down": "ctrl+d"
+    "session.page.down": "ctrl+d",
+    "session.tab.select.1": "alt+1",
+    "session.tab.select.2": "alt+2",
+    "session.tab.select.3": "alt+3",
+    "session.tab.select.4": "alt+4"
   },
   "diffs": {
     "wrap": "word",

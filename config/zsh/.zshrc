@@ -23,6 +23,10 @@ if [[ ! -d $ZINIT_HOME ]]; then
   git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 fi
 
+# store zcompdump in cache dir
+typeset -gA ZINIT
+ZINIT[ZCOMPDUMP_PATH]="$XDG_CACHE_HOME/zcompdump"
+
 source "${ZINIT_HOME}/zinit.zsh"
 
 # p10k
@@ -39,7 +43,7 @@ zinit snippet OMZP::sudo
 
 # completions
 autoload -Uz compinit
-compinit -C -d "$XDG_CACHE_HOME/zcompdump"
+compinit -C -d "$ZINIT[ZCOMPDUMP_PATH]"
 
 # prompt
 source "$ZDOTDIR/p10k.zsh"

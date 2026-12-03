@@ -14,7 +14,10 @@ return {
     "smart-splits-nvim/smart-splits.nvim",
     dependencies = { "smart-splits-nvim/backend-tmux" },
     opts = {
-      mux = { backend = "smart-splits-backend-tmux" },
+      mux = {
+        backend = "smart-splits-backend-tmux",
+        warn_if_unusable = false,
+      },
       move = { at_edge = "stop" },
     },
     keys = function()

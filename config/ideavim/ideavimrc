@@ -103,9 +103,11 @@ let g:WhichKeyDesc_find = "<leader>f Find"
 let g:WhichKeyDesc_find_files = "<leader>ff Find files"
 let g:WhichKeyDesc_find_recent_files = "<leader>fr Find recent files"
 let g:WhichKeyDesc_find_locations= "<leader>fl Find recent locations"
+let g:WhichKeyDesc_find_projects = "<leader>fp Find recent projects"
 nmap <leader>ff <Action>(GotoFile)
 nmap <leader>fr <Action>(RecentFiles)
 map <leader>fl <Action>(RecentLocations)
+nmap <leader>fp <Action>(ManageRecentProjects)
 
 " Goto
 let g:WhichKeyDesc_goto = "g Goto"
@@ -282,13 +284,6 @@ nmap <leader>ghR <Action>(Vcs.RollbackChangedLines)
 nmap <leader>ghp <Action>(Vcs.ShowDiffChangedLines)
 nmap ]h <Action>(VcsShowNextChangeMarker)
 nmap [h <Action>(VcsShowPrevChangeMarker)
-
-" Project navigation
-let g:WhichKeyDesc_project = "<leader>p Project"
-let g:WhichKeyDesc_project_projects = "<leader>pp Recent projects"
-let g:WhichKeyDesc_project_new = "<leader>pn New project"
-nmap <leader>pp <Action>(ManageRecentProjects)
-nmap <leader>pn <Action>(NewProject)
 
 " Debugger
 let g:WhichKeyDesc_debug_run = "<leader>dr Run debugger"

@@ -91,7 +91,7 @@
     "format-connected": "󰂱",
     "format-no-controller": "",
     "tooltip-format": "Devices connected: {num_connections}",
-    "on-click": "wezterm start --class float -e bluetui",
+    "on-click": "kitty --class float -e bluetui",
   },
   "pulseaudio": {
     "format": "{icon} {volume}%",

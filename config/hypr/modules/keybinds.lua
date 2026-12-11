@@ -12,7 +12,7 @@ local function binds(bindz)
 end
 
 -- applications
-local terminal = "wezterm -e tmux"
+local terminal = "kitty -e tmux"
 local file_manager = "nautilus"
 local menu = "walker"
 local clip_manager = "copyq show"

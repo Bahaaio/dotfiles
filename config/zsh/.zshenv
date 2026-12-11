@@ -10,7 +10,7 @@
 typeset -U path PATH
 
 # default applications
-export TERMINAL="wezterm"
+export TERMINAL="kitty"
 export BROWSER="zen"
 export EDITOR="nvim"
 

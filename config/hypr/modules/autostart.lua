@@ -19,11 +19,11 @@ hl.on("hyprland.start", function()
 
 	-- applications
 	run("zen", { workspace = "1 silent" })
-	run("wezterm start -e tmux new -A -s dev", { workspace = "2 silent" })
+	run("kitty -e tmux new -A -s dev", { workspace = "2 silent" })
 	run("ticktick", { workspace = "5 silent" })
 	-- run("zapfast")
 
 	-- special workspaces
-	run("wezterm start --class scratch -e tmux new -A -s scratch")
-	run("wezterm --config font_size=12 start --class btop -e btop")
+	run("kitty --class scratch -e tmux new -A -s scratch")
+	run("kitty --class btop -e btop")
 end)

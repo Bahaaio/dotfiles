@@ -38,24 +38,23 @@ startup_command = "nvim"
 [[session]]
 name = "nvim"
 path = "~/dotfiles/config/nvim"
-startup_command = "nvim"
 
 [[session]]
 name = "tmux"
 path = "~/dotfiles/config/tmux"
-startup_command = "nvim"
+
+[[session]]
+name = "hyprland"
+path = "~/dotfiles/config/hypr"
 
 [[session]]
 name = "wezterm"
 path = "~/dotfiles/config/wezterm"
-startup_command = "nvim"
+
+[[session]]
+name = "kitty"
+path = "~/dotfiles/config/kitty"
 
 [[session]]
 name = "zsh"
 path = "~/dotfiles/config/zsh"
-startup_command = "nvim"
-
-[[session]]
-name = "i3"
-path = "~/dotfiles/config/i3"
-startup_command = "nvim"

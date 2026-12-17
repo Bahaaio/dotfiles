@@ -50,7 +50,6 @@ binds({
 	{ mod .. " + G", hl.dsp.group.toggle() },
 	{ mod .. " + L", hl.dsp.group.next() },
 	{ mod .. " + H", hl.dsp.group.prev() },
-	{ mod .. " + SPACE", hl.dsp.window.cycle_next() },
 	{ mod .. " + SHIFT + SPACE", hl.dsp.window.float() },
 
 	-- session management

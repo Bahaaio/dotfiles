@@ -5,8 +5,8 @@ hl.config({
 		kb_variant = "",
 		kb_model = "",
 
-		-- swap esc and capslock, and use rctrl to switch layout
-		kb_options = "caps:swapescape,grp:rctrl_toggle",
+		-- swap esc and capslock, and use super+space to switch layout
+		kb_options = "caps:swapescape,grp:win_space_toggle",
 		kb_rules = "",
 
 		numlock_by_default = true,

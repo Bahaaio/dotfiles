@@ -1,5 +1,12 @@
 -- https://wiki.hypr.land/Configuring/Basics/Binds/
 
+hl.config({
+	binds = {
+		-- super + hjkl cycles through group tabs first
+		movefocus_cycles_groupfirst = true,
+	},
+})
+
 local function run(app, rules)
 	return hl.dsp.exec_cmd("uwsm-app -- " .. app, rules)
 end
@@ -15,7 +22,7 @@ end
 local terminal = "kitty -e tmux"
 local file_manager = "nautilus"
 local menu = "walker"
-local clip_manager = "copyq show"
+local clip_manager = "copyq toggle"
 local osd = "swayosd-client "
 local calculator = "gnome-calculator"
 local logout = "wlogout"
@@ -48,8 +55,6 @@ binds({
 	{ mod .. " + S", hl.dsp.layout("togglesplit") }, -- dwindle only
 	{ mod .. " + T", hl.dsp.group.toggle() },
 	{ mod .. " + G", hl.dsp.group.toggle() },
-	{ mod .. " + L", hl.dsp.group.next() },
-	{ mod .. " + H", hl.dsp.group.prev() },
 	{ mod .. " + SHIFT + SPACE", hl.dsp.window.float() },
 
 	-- session management
@@ -89,6 +94,9 @@ binds({
 	{ mod .. " + CTRL + XF86AudioPlay", run(osd .. "--playerctl play-pause"), { locked = true } },
 	{ mod .. " + CTRL + XF86AudioNext", run(osd .. "--playerctl next"), { locked = true } },
 	{ mod .. " + CTRL + XF86AudioPrev", run(osd .. "--playerctl previous"), { locked = true } },
+
+	-- dictation
+	{ mod .. " + D", hl.dsp.global("anomaly.hex:dictation") },
 
 	-- screenshots & ocr
 	{ mod .. " + Print", run(ocr) },

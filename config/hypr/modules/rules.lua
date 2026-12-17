@@ -4,7 +4,7 @@
 -- TODO: change hardcoded sizes to dynamic sizes
 
 hl.window_rule({
-	match = { class = "(localsend.*|.*copyq|.*pavucontrol|.*satty|btop|org.gnome.Settings)" },
+	match = { class = "(.*localsend_app|.*copyq|.*pavucontrol|.*satty|org.gnome.Settings)" },
 
 	float = true,
 	center = true,
@@ -12,10 +12,11 @@ hl.window_rule({
 })
 
 hl.window_rule({ match = { class = "org.gnome.Calculator|float" }, float = true })
-hl.window_rule({ match = { class = "xdg-desktop-portal-gtk" }, float = true, size = { 900, 600 } })
+hl.window_rule({ match = { class = "xdg-desktop-portal-gtk|bluetooth" }, float = true, size = { 900, 600 } })
 hl.window_rule({ match = { class = "org.gnome.Nautilus" }, float = true, size = { 900, 580 } })
 
 -- workspace assignments
+hl.window_rule({ match = { class = "ai.opencode.desktop" }, workspace = 3 })
 hl.window_rule({ match = { class = "Postman" }, workspace = 4 })
 hl.window_rule({ match = { class = "ticktick" }, workspace = 5 })
 hl.window_rule({ match = { class = "vesktop" }, workspace = 9 })

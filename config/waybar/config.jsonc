@@ -91,7 +91,7 @@
     "format-connected": "󰂱",
     "format-no-controller": "",
     "tooltip-format": "Devices connected: {num_connections}",
-    "on-click": "kitty --class float -e bluetui",
+    "on-click": "kitty --class bluetooth -e bluetui",
   },
   "pulseaudio": {
     "format": "{icon} {volume}%",

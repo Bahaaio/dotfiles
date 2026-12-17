@@ -1,4 +1,9 @@
--- https://wiki.hypr.land/Configuring/Basics/Binds/
+-- https://wiki.hypr.land/configuring/core/binds/
+
+local config = require("settings.values").keybinds
+local focus = require("modules.focus")
+local monitors = require("modules.monitors")
+local touchpad = require("modules.touchpad")
 
 hl.config({
 	binds = {
@@ -19,7 +24,7 @@ local function binds(bindz)
 end
 
 -- applications
-local terminal = "kitty -e tmux"
+local terminal = "kitty"
 local file_manager = "nautilus"
 local menu = "walker"
 local clip_manager = "copyq toggle"
@@ -31,10 +36,9 @@ local logout = "wlogout"
 local ocr = "~/.config/hypr/scripts/ocr.sh"
 local toggle_mic = "~/.config/hypr/scripts/toggle-mic.sh"
 local screenshot = "~/.config/hypr/scripts/screenshot.sh"
-local toggle_touchpad = "~/.config/hypr/scripts/toggle-touchpad.sh"
 
-local mod = "SUPER"
-local resize_step = 30
+local mod = config.mod
+local resize_step = config.resize_step
 
 binds({
 	-- applications
@@ -55,6 +59,9 @@ binds({
 	{ mod .. " + S", hl.dsp.layout("togglesplit") }, -- dwindle only
 	{ mod .. " + T", hl.dsp.group.toggle() },
 	{ mod .. " + G", hl.dsp.group.toggle() },
+	{ mod .. " + P", monitors.toggle, { locked = true } },
+	{ "XF86Display", monitors.toggle, { locked = true } },
+	{ mod .. " + SHIFT + F", focus.toggle },
 	{ mod .. " + SHIFT + SPACE", hl.dsp.window.float() },
 
 	-- session management
@@ -75,7 +82,7 @@ binds({
 	{ "XF86MonBrightnessDown", run(osd .. "--brightness lower"), { locked = true, repeating = true } },
 	{ "XF86AudioMute", run(osd .. "--output-volume mute-toggle"), { locked = true } },
 	{ "XF86AudioMicMute", run(toggle_mic), { locked = true } },
-	{ "XF86TouchpadToggle", run(toggle_touchpad), { locked = true } },
+	{ "XF86TouchpadToggle", touchpad.toggle, { locked = true } },
 	-- shift + brightness down to turn off the screen
 	{
 		"SHIFT + XF86MonBrightnessDown",
@@ -98,7 +105,7 @@ binds({
 	-- dictation
 	{ mod .. " + D", hl.dsp.global("anomaly.hex:dictation") },
 
-	-- screenshots & ocr
+	-- screenshots & OCR
 	{ mod .. " + Print", run(ocr) },
 	{ "Print", run(screenshot .. " full") },
 	{ "SHIFT + Print", run(screenshot .. " smart") },
@@ -141,7 +148,7 @@ end)
 
 -- switch workspaces with mod + [0-9]
 -- move active window to a workspace with mod + SHIFT + [0-9]
-for i = 1, 10 do
+for i = 1, config.workspace_count do
 	local key = i % 10 -- 10 maps to key 0
 	hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
 	hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))

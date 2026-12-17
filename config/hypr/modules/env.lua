@@ -1,4 +1,4 @@
--- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
+-- https://wiki.hypr.land/configuring/core/environment-variables/
 
 local function env(envs)
 	for k, v in pairs(envs) do

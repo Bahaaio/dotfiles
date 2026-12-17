@@ -1,4 +1,4 @@
--- https://wiki.hypr.land/Configuring/Basics/Autostart/
+-- https://wiki.hypr.land/configuring/core/autostart/
 
 local function run(app, rules)
 	hl.exec_cmd("uwsm-app -- " .. app, rules)

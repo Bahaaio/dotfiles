@@ -1,95 +1,95 @@
--- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
+-- refer to https://wiki.hypr.land/configuring/core/config-options/
 
--- TODO: extract colors
-
-local active_border_color = "rgba(707985e6)"
-local inactive_border_color = "rgba(595959aa)"
+local config = require("settings.values").looknfeel
+local theme = require("settings.theme")
 
 hl.config({
 	general = {
-		gaps_in = 5,
-		gaps_out = 10,
+		gaps_in = config.gaps_in,
+		gaps_out = config.gaps_out,
 
-		border_size = 0,
+		border_size = config.border_size,
 
 		col = {
-			active_border = active_border_color,
-			inactive_border = inactive_border_color,
+			active_border = theme.border.active,
+			inactive_border = theme.border.inactive,
 		},
 
-		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps
+		-- set to true to enable resizing windows by clicking and dragging on borders and gaps
 		resize_on_border = false,
 
-		-- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
+		-- please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
 		allow_tearing = false,
 
 		layout = "dwindle",
 	},
 
 	decoration = {
-		rounding = 16,
-		rounding_power = 2,
+		rounding = config.rounding,
+		rounding_power = config.rounding_power,
 
-		-- Change transparency of focused and unfocused windows
-		active_opacity = 1.0,
-		inactive_opacity = 1.0,
+		-- change transparency of focused and unfocused windows
+		active_opacity = config.active_opacity,
+		inactive_opacity = config.inactive_opacity,
+		fullscreen_opacity = config.fullscreen_opacity,
+		dim_inactive = config.dim_inactive,
+		dim_strength = config.dim_strength,
 
 		shadow = {
-			enabled = true,
-			range = 4,
-			render_power = 3,
+			enabled = config.shadow.enabled,
+			range = config.shadow.range,
+			render_power = config.shadow.render_power,
 		},
 
-		-- https://wiki.hypr.land/Configuring/Basics/Variables/#blur
+		-- https://wiki.hypr.land/configuring/core/config-options/#blur
 		blur = {
-			enabled = true,
-			popups = true,
-			size = 12,
-			passes = 2,
-			contrast = 1.5,
+			enabled = config.blur.enabled,
+			popups = config.blur.popups,
+			size = config.blur.size,
+			passes = config.blur.passes,
+			contrast = config.blur.contrast,
 		},
 	},
 
-	-- https://wiki.hypr.land/Configuring/Basics/Variables/#group
+	-- https://wiki.hypr.land/configuring/core/config-options/#group
 	group = {
 		col = {
-			border_active = active_border_color,
-			border_inactive = inactive_border_color,
+			border_active = theme.group.border_active,
+			border_inactive = theme.group.border_inactive,
 		},
 
 		groupbar = {
-			font_size = 14,
-			font_weight_active = "ultraheavy",
-			font_weight_inactive = "normal",
+			font_size = config.groupbar.font_size,
+			font_weight_active = config.groupbar.font_weight_active,
+			font_weight_inactive = config.groupbar.font_weight_inactive,
 
-			indicator_height = 0,
-			indicator_gap = 5,
-			height = 20,
-			gaps_in = 5,
-			gaps_out = 0,
+			indicator_height = config.groupbar.indicator_height,
+			indicator_gap = config.groupbar.indicator_gap,
+			height = config.groupbar.height,
+			gaps_in = config.groupbar.gaps_in,
+			gaps_out = config.groupbar.gaps_out,
 
-			-- TODO: extract colors
-			text_color = "rgb(ffffff)",
-			text_color_inactive = "rgba(ffffff90)",
+			text_color = theme.groupbar.text,
+			text_color_inactive = theme.groupbar.text_inactive,
 
 			col = {
-				active = "rgba(00000040)",
-				inactive = "rgba(00000020)",
+				active = theme.groupbar.active,
+				inactive = theme.groupbar.inactive,
 			},
 
-			gradients = true,
-			gradient_rounding = 0,
-			gradient_round_only_edges = false,
+			gradients = config.groupbar.gradients,
+			gradient_rounding = config.groupbar.gradient_rounding,
+			gradient_round_only_edges = config.groupbar.gradient_round_only_edges,
 		},
 	},
 
-	-- https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/
+	-- https://wiki.hypr.land/configuring/layouts/dwindle-layout/
 	dwindle = {
 		preserve_split = true,
 		force_split = 2,
 	},
 
-	-- https://wiki.hypr.land/Configuring/Basics/Variables/#misc
+	-- https://wiki.hypr.land/configuring/core/config-options/#misc
 	misc = {
 		disable_hyprland_logo = true,
 		disable_splash_rendering = true,
@@ -97,6 +97,6 @@ hl.config({
 		anr_missed_pings = 3,
 		on_focus_under_fullscreen = 1,
 	},
-
-	animations = { enabled = true },
 })
+
+return config

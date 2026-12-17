@@ -1,7 +1,15 @@
--- https://wiki.hypr.land/Configuring/Basics/Window-Rules/
--- https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
+-- https://wiki.hypr.land/configuring/core/rules/window-rules/
+-- https://wiki.hypr.land/configuring/core/rules/workspace-rules/
 
--- TODO: change hardcoded sizes to dynamic sizes
+local config = require("settings.values")
+
+local M = {}
+
+local opacity_rule_name = "app_opacity"
+
+function M.set_opacity_rule(enabled)
+	hl.window_rule({ name = opacity_rule_name, enabled = enabled })
+end
 
 hl.window_rule({
 	match = { class = "(.*localsend_app|.*copyq|.*pavucontrol|.*satty|org.gnome.Settings)" },
@@ -38,6 +46,16 @@ hl.window_rule({ match = { class = "xdg-desktop-portal-gtk" }, dim_around = true
 hl.window_rule({ match = { class = "polkit-gnome-authentication-agent-1" }, dim_around = true })
 hl.window_rule({ match = { class = "zen", title = "^(File Upload)$" }, dim_around = true })
 
+-- animate walker like app windows
+hl.layer_rule({ match = { namespace = "walker" }, animation = "popin 85%" })
+
+-- fade logout dialog
+hl.layer_rule({ match = { namespace = "logout_dialog" }, animation = "fade" })
+
+-- don't animate selection and hyprpicker layers
+hl.layer_rule({ match = { namespace = "selection" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "hyprpicker" }, no_anim = true })
+
 -- scroll sensitivity
 hl.window_rule({ match = { class = "org.wezfurlong.wezterm" }, scroll_touchpad = 0.025 })
 
@@ -55,13 +73,14 @@ hl.window_rule({
 	rounding = 10,
 })
 
--- blur
+-- app opacity
 hl.window_rule({
+	name = opacity_rule_name,
 	match = {
 		class = "zen|.*Nautilus|.*pavucontrol|vesktop|ticktick|zapfast|Postman|jetbrains-.*",
 		fullscreen = false, -- don't blur fullscreen windows
 	},
-	opacity = 0.9,
+	opacity = config.window_opacity,
 })
 
 -- special workspaces
@@ -82,3 +101,5 @@ hl.window_rule({
 	center = true,
 	workspace = "special:btop silent",
 })
+
+return M

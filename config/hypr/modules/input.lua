@@ -1,5 +1,5 @@
 hl.config({
-	-- https://wiki.hypr.land/Configuring/Basics/Variables/#input
+	-- https://wiki.hypr.land/configuring/core/config-options/#input
 	input = {
 		kb_layout = "us, ara",
 		kb_variant = "",
@@ -17,20 +17,20 @@ hl.config({
 		repeat_rate = 35,
 		repeat_delay = 200,
 
-		-- https://wiki.hypr.land/Configuring/Basics/Variables/#touchpad
+		-- https://wiki.hypr.land/configuring/core/config-options/#touchpad
 		touchpad = {
 			natural_scroll = true,
 			scroll_factor = 0.4,
 		},
 	},
 
-	-- https://wiki.hypr.land/Configuring/Basics/Variables/#misc
+	-- https://wiki.hypr.land/configuring/core/config-options/#misc
 	misc = {
 		key_press_enables_dpms = true,
 		mouse_move_enables_dpms = true,
 	},
 })
 
--- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Gestures/
+-- https://wiki.hypr.land/configuring/core/binds/gestures/
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 hl.gesture({ fingers = 3, direction = "vertical", action = "fullscreen" })

@@ -17,6 +17,7 @@ hl.on("hyprland.start", function()
 	run("elephant")
 	run("walker --gapplication-service")
 	run("waytator --gapplication-service")
+	run("~/.config/hypr/scripts/battery-osd.sh")
 
 	-- applications
 	run("zen", { workspace = "1 silent" })

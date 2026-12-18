@@ -26,9 +26,10 @@
     "scrollbar": false,
     "thinking": "hide",
     "markdown": "rendered",
-    "verbosity": "medium",
+    "verbosity": "low",
     "permissions": "prompt",
-    "new_location": "launch"
+    "new_location": "launch",
+    "image_preview": true
   },
   "animations": true,
   "prompt": {

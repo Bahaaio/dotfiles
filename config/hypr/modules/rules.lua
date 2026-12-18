@@ -7,6 +7,13 @@ local M = {}
 
 local opacity_rule_name = "app_opacity"
 
+local function percent(width, height)
+	return {
+		("monitor_w * %s"):format(width),
+		("monitor_h * %s"):format(height),
+	}
+end
+
 function M.set_opacity_rule(enabled)
 	hl.window_rule({ name = opacity_rule_name, enabled = enabled })
 end
@@ -16,16 +23,16 @@ hl.window_rule({
 
 	float = true,
 	center = true,
-	size = { 750, 600 },
+	size = percent(0.47, 0.6),
 })
 
 hl.window_rule({ match = { class = "org.gnome.Calculator|float" }, float = true })
-hl.window_rule({ match = { class = "xdg-desktop-portal-gtk|bluetooth" }, float = true, size = { 900, 600 } })
-hl.window_rule({ match = { class = "org.gnome.Nautilus" }, float = true, size = { 900, 580 } })
+hl.window_rule({ match = { class = "xdg-desktop-portal-gtk|bluetooth" }, float = true, size = percent(0.56, 0.6) })
+hl.window_rule({ match = { class = "org.gnome.Nautilus" }, float = true, size = percent(0.52, 0.52) })
 
 -- workspace assignments
 hl.window_rule({ match = { class = "ai.opencode.desktop" }, workspace = 3 })
-hl.window_rule({ match = { class = "Postman" }, workspace = 4 })
+hl.window_rule({ match = { class = "org.gnome.Papers" }, workspace = 4 })
 hl.window_rule({ match = { class = "ticktick" }, workspace = 5 })
 hl.window_rule({ match = { class = "vesktop" }, workspace = 9 })
 hl.window_rule({ match = { class = "zapfast" }, workspace = 10 })
@@ -77,7 +84,7 @@ hl.window_rule({
 hl.window_rule({
 	name = opacity_rule_name,
 	match = {
-		class = "zen|.*Nautilus|.*pavucontrol|vesktop|ticktick|zapfast|Postman|jetbrains-.*",
+		class = "zen|.*Nautilus|.*pavucontrol|vesktop|ticktick|zapfast|jetbrains-.*",
 		fullscreen = false, -- don't blur fullscreen windows
 	},
 	opacity = config.window_opacity,
@@ -88,7 +95,7 @@ hl.window_rule({
 	match = { class = "scratch" },
 
 	float = true,
-	size = { 1100, 800 },
+	size = percent(0.69, 0.8),
 	center = true,
 	workspace = "special:scratch silent",
 })
@@ -97,7 +104,7 @@ hl.window_rule({
 	match = { class = "btop" },
 
 	float = true,
-	size = { 1261, 823 },
+	size = percent(0.79, 0.82),
 	center = true,
 	workspace = "special:btop silent",
 })

@@ -39,7 +39,7 @@ function M.toggle()
 	apply()
 
 	local message = enabled and "Focus Mode ON" or "Focus Mode OFF"
-	local icon = enabled and "view-conceal-symbolic" or "view-reveal-symbolic"
+	local icon = enabled and "view-conceal" or "view-reveal"
 	osd.show(message, icon)
 end
 

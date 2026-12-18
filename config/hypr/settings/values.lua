@@ -36,20 +36,6 @@ local M = {
 			passes = 2,
 			contrast = 1.5,
 		},
-
-		groupbar = {
-			font_size = 14,
-			font_weight_active = "ultraheavy",
-			font_weight_inactive = "normal",
-			indicator_height = 0,
-			indicator_gap = 5,
-			height = 20,
-			gaps_in = 5,
-			gaps_out = 0,
-			gradients = true,
-			gradient_rounding = 0,
-			gradient_round_only_edges = false,
-		},
 	},
 
 	focus = {

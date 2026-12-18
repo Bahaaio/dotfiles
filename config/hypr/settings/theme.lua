@@ -1,23 +1,20 @@
--- hyprland colors.
-
-local active_border = "rgba(707985e6)"
-local inactive_border = "rgba(595959aa)"
+-- catppuccin mocha
 
 return {
 	border = {
-		active = active_border,
-		inactive = inactive_border,
+		active = "rgba(b4befecc)",
+		inactive = "rgba(45475aaa)",
 	},
 
 	group = {
-		border_active = active_border,
-		border_inactive = inactive_border,
+		border_active = "rgba(cba6f7e6)",
+		border_inactive = "rgba(585b70aa)",
 	},
 
 	groupbar = {
-		text = "rgb(ffffff)",
-		text_inactive = "rgba(ffffff90)",
-		active = "rgba(00000040)",
-		inactive = "rgba(00000020)",
+		text = "rgb(1e1e2e)",
+		text_inactive = "rgba(cdd6f4cc)",
+		active = "rgba(cba6f7f2)",
+		inactive = "rgba(313244e6)",
 	},
 }

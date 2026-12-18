@@ -59,15 +59,18 @@ hl.config({
 		},
 
 		groupbar = {
-			font_size = config.groupbar.font_size,
-			font_weight_active = config.groupbar.font_weight_active,
-			font_weight_inactive = config.groupbar.font_weight_inactive,
-
-			indicator_height = config.groupbar.indicator_height,
-			indicator_gap = config.groupbar.indicator_gap,
-			height = config.groupbar.height,
-			gaps_in = config.groupbar.gaps_in,
-			gaps_out = config.groupbar.gaps_out,
+			font_size = 16,
+			font_weight_active = "bold",
+			font_weight_inactive = "normal",
+			height = 24,
+			gaps_in = 4,
+			gaps_out = 4,
+			text_padding = 8,
+			indicator_height = 0,
+			indicator_gap = 0,
+			rounding = 10,
+			rounding_power = 2.0,
+			round_only_edges = false,
 
 			text_color = theme.groupbar.text,
 			text_color_inactive = theme.groupbar.text_inactive,
@@ -77,9 +80,10 @@ hl.config({
 				inactive = theme.groupbar.inactive,
 			},
 
-			gradients = config.groupbar.gradients,
-			gradient_rounding = config.groupbar.gradient_rounding,
-			gradient_round_only_edges = config.groupbar.gradient_round_only_edges,
+			gradients = true,
+			gradient_rounding = 10,
+			gradient_rounding_power = 2.0,
+			gradient_round_only_edges = false,
 		},
 	},
 

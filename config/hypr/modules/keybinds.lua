@@ -37,6 +37,7 @@ local logout = "wlogout"
 
 -- scripts
 local toggle_mic = "~/.config/hypr/scripts/toggle-mic.sh"
+local switch_audio = "~/.config/hypr/scripts/switch-audio.sh"
 local screenshot = "waytator --screenshot area --notify"
 local screenshot_full = "waytator --screenshot screen --notify"
 local record = "waytator --record screen --notify"
@@ -82,6 +83,8 @@ binds({
 	-- multimedia keys for volume and LCD brightness
 	{ "XF86AudioRaiseVolume", run(osd .. "--output-volume raise"), { locked = true, repeating = true } },
 	{ "XF86AudioLowerVolume", run(osd .. "--output-volume lower"), { locked = true, repeating = true } },
+	{ "SHIFT + XF86AudioRaiseVolume", run(switch_audio .. " output"), { locked = true } },
+	{ "SHIFT + XF86AudioLowerVolume", run(switch_audio .. " input"), { locked = true } },
 	{ "XF86MonBrightnessUp", run(osd .. "--brightness raise"), { locked = true, repeating = true } },
 	{ "XF86MonBrightnessDown", run(osd .. "--brightness lower"), { locked = true, repeating = true } },
 	{ "XF86AudioMute", run(osd .. "--output-volume mute-toggle"), { locked = true } },

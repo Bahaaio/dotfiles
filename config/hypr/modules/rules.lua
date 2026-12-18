@@ -19,11 +19,21 @@ function M.set_opacity_rule(enabled)
 end
 
 hl.window_rule({
-	match = { class = "(.*localsend_app|.*copyq|.*pavucontrol|.*satty|org.gnome.Settings)" },
+	match = { class = "(.*localsend_app|.*copyq|.*pavucontrol|org.gnome.Settings)" },
 
 	float = true,
 	center = true,
 	size = percent(0.47, 0.6),
+})
+
+hl.window_rule({
+	match = { class = "dev.faetalize.waytator" },
+
+	float = true,
+	center = true,
+	size = percent(0.6, 0.6),
+	no_anim = true,
+	dim_around = true,
 })
 
 hl.window_rule({ match = { class = "org.gnome.Calculator|float" }, float = true })
@@ -59,9 +69,8 @@ hl.layer_rule({ match = { namespace = "walker" }, animation = "popin 85%" })
 -- fade logout dialog
 hl.layer_rule({ match = { namespace = "logout_dialog" }, animation = "fade" })
 
--- don't animate selection and hyprpicker layers
-hl.layer_rule({ match = { namespace = "selection" }, no_anim = true })
-hl.layer_rule({ match = { namespace = "hyprpicker" }, no_anim = true })
+-- don't animate capture UI
+hl.layer_rule({ match = { namespace = "waytator-capture" }, no_anim = true })
 
 -- scroll sensitivity
 hl.window_rule({ match = { class = "org.wezfurlong.wezterm" }, scroll_touchpad = 0.025 })

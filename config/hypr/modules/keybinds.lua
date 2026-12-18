@@ -32,10 +32,14 @@ local osd = "swayosd-client "
 local calculator = "gnome-calculator"
 local logout = "wlogout"
 
+-- TODO: restore OCR when waytator supports --stdout:
+-- https://github.com/faetalize/waytator/pull/135
+
 -- scripts
-local ocr = "~/.config/hypr/scripts/ocr.sh"
 local toggle_mic = "~/.config/hypr/scripts/toggle-mic.sh"
-local screenshot = "~/.config/hypr/scripts/screenshot.sh"
+local screenshot = "waytator --screenshot area --notify"
+local screenshot_full = "waytator --screenshot screen --notify"
+local record = "waytator --record screen --notify"
 
 local mod = config.mod
 local resize_step = config.resize_step
@@ -105,10 +109,10 @@ binds({
 	-- dictation
 	{ mod .. " + D", hl.dsp.global("anomaly.hex:dictation") },
 
-	-- screenshots & OCR
-	{ mod .. " + Print", run(ocr) },
-	{ "Print", run(screenshot .. " full") },
-	{ "SHIFT + Print", run(screenshot .. " smart") },
+	-- screenshots & recording
+	{ "Print", run(screenshot) },
+	{ "SHIFT + Print", run(screenshot_full) },
+	{ "ALT + Print", run(record) },
 
 	-- cycle monitors
 	{ mod .. " + bracketleft", hl.dsp.focus({ monitor = "l" }) },

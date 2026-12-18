@@ -16,6 +16,7 @@ hl.on("hyprland.start", function()
 	run("copyq --start-server")
 	run("elephant")
 	run("walker --gapplication-service")
+	run("waytator --gapplication-service")
 
 	-- applications
 	run("zen", { workspace = "1 silent" })

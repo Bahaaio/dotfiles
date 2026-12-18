@@ -12,6 +12,10 @@ local M = {}
 local key = "focus_mode"
 local enabled = state.get_bool(key, false)
 
+local function apply_kitty_opacity()
+	state.set("kitty-opacity.conf", enabled and "background_opacity 1.0" or "")
+end
+
 local function apply()
 	local values = enabled and focus or looknfeel
 	local animation_config = enabled and focus.animations or animations
@@ -31,6 +35,7 @@ local function apply()
 	})
 
 	rules.set_opacity_rule(not enabled)
+	apply_kitty_opacity()
 end
 
 function M.toggle()

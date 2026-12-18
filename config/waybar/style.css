@@ -1,112 +1,185 @@
-@define-color foreground #cdd6f4;
-@define-color background #181824;
+@define-color crust #11111b;
+@define-color mantle #181825;
+@define-color base #1e1e2e;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color surface2 #585b70;
+@define-color overlay0 #6c7086;
+@define-color overlay1 #7f849c;
+@define-color subtext0 #a6adc8;
+@define-color subtext1 #bac2de;
+@define-color text #cdd6f4;
+@define-color mauve #cba6f7;
+@define-color yellow #f9e2af;
+@define-color red #f38ba8;
 
 * {
-  /* background-color: @background; */
-  color: @foreground;
-
+  font-family: "Inter", "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  font-weight: 700;
   border: none;
   border-radius: 0;
   min-height: 0;
-  font-family: "JetBrainsMono Nerd Font Propo";
-  font-size: 12px;
+  text-shadow: none;
 }
 
 window#waybar {
-  background: transparent;
-  margin-top: 10px;
+  background-color: transparent;
+  border-radius: 10px;
+  color: @text;
 }
 
-window#waybar.empty #window {
-  background: transparent;
-  color: transparent;
-  padding: 0;
-  margin-left: 5px;
-  transition: 0.5s;
+window#waybar > box {
+  background-color: @mantle;
+  border-radius: 10px;
 }
 
-mpris.empty {
-  background: transparent;
+#custom-weather,
+#clock,
+#custom-prayers,
+#cpu,
+#memory,
+#backlight,
+#pulseaudio,
+#battery,
+#bluetooth,
+#network {
+  background-color: transparent;
+  padding: 0 8px;
+}
+
+#custom-weather {
+  padding-left: 12px;
+}
+
+#clock {
+  padding: 0 12px;
+  font-weight: 700;
+  color: @text;
+}
+
+#custom-prayers {
+  color: @text;
+}
+
+#workspaces {
+  background-color: transparent;
+  padding: 0 2px;
 }
 
 #workspaces button {
   all: initial;
-  padding: 0 6px;
-  margin: 0 1.5px;
-  min-width: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 22px;
+  margin: 5px 1px;
+  padding: 0;
+  background-color: transparent;
+  color: @text;
+}
+
+#workspaces button label {
+  padding: 1px 4px;
+  border-radius: 5px;
+  background-color: transparent;
+}
+
+#workspaces button.occupied label {
+  color: @text;
 }
 
 #workspaces button.empty {
   opacity: 0.5;
 }
 
-#custom-prayers,
-#backlight,
-#custom-weather,
-#memory,
-#window,
-#tray,
-#cpu,
-#battery,
-#network,
-#bluetooth,
-#pulseaudio {
-  background-color: @background;
-  min-width: 12px;
-
-  border-radius: 10px;
-  padding: 0 10px;
-  margin: 0 0 0 5px;
+#workspaces button.active label {
+  background-color: @mauve;
+  color: @crust;
 }
 
-#custom-expand-icon {
-  margin-right: 7px;
+#battery.warning {
+  color: @yellow;
 }
 
-tooltip {
-  padding: 2px;
+#battery.critical {
+  color: @red;
 }
 
-#custom-update {
-  font-size: 10px;
+#pulseaudio.muted,
+#bluetooth.disabled,
+#bluetooth.off,
+#network.disconnected {
+  color: @overlay1;
 }
 
-#clock {
-  background-color: @background;
+#tray {
+  background-color: transparent;
+  padding: 0 10px 0 4px;
+}
 
-  border-radius: 10px;
-  padding: 0 10px 0 10px;
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+tooltip,
+tooltip.background {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+tooltip > box {
+  background-color: @base;
+  border: 1px solid @surface1;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+tooltip,
+tooltip label {
+  font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
+  font-size: 12px;
+}
+
+window.csd.popup,
+window.background.popup,
+window.popup {
+  background-color: transparent;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+window.csd.popup decoration,
+.popup decoration,
+.solid-csd decoration,
+decoration {
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+menu {
+  background-color: @base;
+  border: 1px solid @surface1;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+menu menuitem {
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: @text;
+}
+
+menu menuitem:hover {
+  background-color: @surface0;
 }
 
 .hidden {
   opacity: 0;
-}
-
-#workspaces {
-  background-color: @background;
-  border-radius: 10px;
-  margin-left: 5px;
-  padding: 0 5px 0 5px;
-}
-#pulseaudio {
-  padding: 0 15px 0 10px;
-}
-#tray {
-  margin: 0;
-}
-
-tooltip {
-  border-radius: 10px;
-  background-color: @background;
-}
-
-#custom-idle-indicator {
-  margin-left: 5px;
-  margin-right: 0;
-  font-size: 10px;
-  padding-bottom: 1px;
-}
-
-#custom-idle-indicator.active {
-  color: #a55555;
 }

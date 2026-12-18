@@ -7,41 +7,47 @@ local M = {}
 
 local opacity_rule_name = "app_opacity"
 
-local function percent(width, height)
+-- toggled by focus mode
+function M.set_opacity_rule(enabled)
+	hl.window_rule({ name = opacity_rule_name, enabled = enabled })
+end
+
+-- width and height as fractions of the monitor
+local function fraction(width, height)
 	return {
 		("monitor_w * %s"):format(width),
 		("monitor_h * %s"):format(height),
 	}
 end
 
-function M.set_opacity_rule(enabled)
-	hl.window_rule({ name = opacity_rule_name, enabled = enabled })
+-- floating, centered, and dimmed dialog
+local function dialog(classes, size, workspace)
+	hl.window_rule({
+		match = { class = classes },
+		float = true,
+		center = true,
+		size = size,
+		dim_around = true,
+		workspace = workspace,
+	})
 end
 
-hl.window_rule({
-	match = { class = "(.*localsend_app|.*copyq|.*pavucontrol|org.gnome.Settings)" },
+-- dialog on a named special workspace
+local function special(name, size)
+	dialog(name, size, ("special:%s silent"):format(name))
+end
 
-	float = true,
-	center = true,
-	size = percent(0.47, 0.6),
-})
+-- dialogs and popups
+dialog(".*localsend_app|.*copyq|.*pavucontrol|org.gnome.Settings", fraction(0.47, 0.6))
+dialog("xdg-desktop-portal-gtk|bluetooth", fraction(0.56, 0.6))
+dialog("dev.faetalize.waytator", fraction(0.6, 0.6))
 
-hl.window_rule({
-	match = { class = "dev.faetalize.waytator" },
-
-	float = true,
-	center = true,
-	size = percent(0.6, 0.6),
-	no_anim = true,
-	dim_around = true,
-})
-
-hl.window_rule({ match = { class = "org.gnome.Calculator|float" }, float = true })
-hl.window_rule({ match = { class = "xdg-desktop-portal-gtk|bluetooth" }, float = true, size = percent(0.56, 0.6) })
-hl.window_rule({ match = { class = "org.gnome.Nautilus" }, float = true, size = percent(0.52, 0.52) })
+-- floating windows
+hl.window_rule({ match = { class = "org.gnome.Calculator" }, float = true })
+hl.window_rule({ match = { class = "org.gnome.Nautilus" }, float = true, size = fraction(0.52, 0.52) })
 
 -- workspace assignments
-hl.window_rule({ match = { class = "ai.opencode.desktop" }, workspace = 3 })
+hl.window_rule({ match = { class = "ai.opencode.desktop|google-chrome" }, workspace = 3 })
 hl.window_rule({ match = { class = "org.gnome.Papers" }, workspace = 4 })
 hl.window_rule({ match = { class = "ticktick" }, workspace = 5 })
 hl.window_rule({ match = { class = "vesktop" }, workspace = 9 })
@@ -53,13 +59,12 @@ hl.window_rule({ match = { class = "zapfast" }, no_screen_share = true })
 -- don't focus ticktick when open
 hl.window_rule({ match = { class = "ticktick" }, suppress_event = "activatefocus" })
 
--- idle inhibit while watching videos
+-- idle inhibit
 hl.window_rule({ match = { class = "^(mpv|.+exe|celluloid)$" }, idle_inhibit = "focus" })
-hl.window_rule({ match = { class = "^(zen)$", title = "^(.*YouTube.*)$" }, idle_inhibit = "focus" })
 hl.window_rule({ match = { class = "^(zen)$" }, idle_inhibit = "fullscreen" })
+hl.window_rule({ match = { class = "^(zen)$", title = "^(.*YouTube.*)$" }, idle_inhibit = "focus" })
 
 -- dim around dialogs
-hl.window_rule({ match = { class = "xdg-desktop-portal-gtk" }, dim_around = true })
 hl.window_rule({ match = { class = "polkit-gnome-authentication-agent-1" }, dim_around = true })
 hl.window_rule({ match = { class = "zen", title = "^(File Upload)$" }, dim_around = true })
 
@@ -69,7 +74,7 @@ hl.layer_rule({ match = { namespace = "walker" }, animation = "popin 85%" })
 -- fade logout dialog
 hl.layer_rule({ match = { namespace = "logout_dialog" }, animation = "fade" })
 
--- don't animate capture UI
+-- don't animate capture ui
 hl.layer_rule({ match = { namespace = "waytator-capture" }, no_anim = true })
 
 -- scroll sensitivity
@@ -81,7 +86,6 @@ hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
 -- fix xwayland popups
 hl.window_rule({
 	match = { xwayland = true, class = "win[0-9]+" },
-
 	no_dim = true,
 	no_shadow = true,
 	no_blur = true,
@@ -100,22 +104,7 @@ hl.window_rule({
 })
 
 -- special workspaces
-hl.window_rule({
-	match = { class = "scratch" },
-
-	float = true,
-	size = percent(0.69, 0.8),
-	center = true,
-	workspace = "special:scratch silent",
-})
-
-hl.window_rule({
-	match = { class = "btop" },
-
-	float = true,
-	size = percent(0.79, 0.82),
-	center = true,
-	workspace = "special:btop silent",
-})
+special("scratch", fraction(0.69, 0.8))
+special("btop", fraction(0.79, 0.82))
 
 return M

@@ -8,5 +8,7 @@ SELECTION=$(slurp 2>/dev/null)
 TEXT=$(grim -g "$SELECTION" - | tesseract -l "$LANGS" - - 2>/dev/null)
 [[ -z "$TEXT" ]] && exit 1
 
-wl-copy "$TEXT"
-notify-send "󰆏   Copied selection to clipboard"
+wl-copy "$TEXT" &&
+  swayosd-client --custom-message "Copied selection to clipboard" \
+    --custom-icon edit-copy \
+    --duration 2000

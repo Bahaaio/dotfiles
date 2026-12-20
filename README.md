@@ -12,5 +12,11 @@ My personal setup for a clean and productive Linux environment.
 
 ![Neovim](https://github.com/user-attachments/assets/dafd6e84-3ff2-41c4-af37-67e44ebfa071)
 
+## Wallpapers
+
+```sh
+git clone https://github.com/Bahaaio/wallpapers.git ~/Pictures/wallpapers
+```
+
 > [!NOTE]
 > Use [link.sh](link.sh) to symlink dotfiles manually.

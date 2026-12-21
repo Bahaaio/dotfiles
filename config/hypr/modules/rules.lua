@@ -71,6 +71,9 @@ hl.window_rule({ match = { class = "zen", title = "^(File Upload)$" }, dim_aroun
 -- animate walker like app windows
 hl.layer_rule({ match = { namespace = "walker" }, animation = "popin 85%" })
 
+-- fade hyprpaper
+hl.layer_rule({ match = { namespace = "hyprpaper" }, animation = "fade" })
+
 -- fade logout dialog
 hl.layer_rule({ match = { namespace = "logout_dialog" }, animation = "fade" })
 

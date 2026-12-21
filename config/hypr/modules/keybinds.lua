@@ -36,7 +36,6 @@ local logout = "wlogout"
 -- https://github.com/faetalize/waytator/pull/135
 
 -- scripts
-local toggle_mic = "~/.config/hypr/scripts/toggle-mic.sh"
 local switch_audio = "~/.config/hypr/scripts/switch-audio.sh"
 local screenshot = "waytator --screenshot area --notify"
 local screenshot_full = "waytator --screenshot screen --notify"
@@ -88,7 +87,7 @@ binds({
 	{ "XF86MonBrightnessUp", run(osd .. "--brightness raise"), { locked = true, repeating = true } },
 	{ "XF86MonBrightnessDown", run(osd .. "--brightness lower"), { locked = true, repeating = true } },
 	{ "XF86AudioMute", run(osd .. "--output-volume mute-toggle"), { locked = true } },
-	{ "XF86AudioMicMute", run(toggle_mic), { locked = true } },
+	{ "XF86AudioMicMute", run(osd .. "--input-volume mute-toggle"), { locked = true } },
 	{ "XF86TouchpadToggle", touchpad.toggle, { locked = true } },
 	-- shift + brightness down to turn off the screen
 	{

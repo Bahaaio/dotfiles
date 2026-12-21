@@ -37,10 +37,18 @@ local function special(name, size)
 	dialog(name, size, ("special:%s silent"):format(name))
 end
 
+-- special workspaces
+special("scratch", fraction(0.69, 0.8))
+special("btop", fraction(0.79, 0.82))
+
 -- dialogs and popups
 dialog(".*localsend_app|.*copyq|.*pavucontrol|org.gnome.Settings", fraction(0.47, 0.6))
 dialog("xdg-desktop-portal-gtk|bluetooth", fraction(0.56, 0.6))
 dialog("dev.faetalize.waytator", fraction(0.6, 0.6))
+
+-- dim-only dialogs
+hl.window_rule({ match = { class = "polkit-gnome-authentication-agent-1" }, dim_around = true })
+hl.window_rule({ match = { class = "zen", title = "^(File Upload)$" }, dim_around = true })
 
 -- floating windows
 hl.window_rule({ match = { class = "org.gnome.Calculator" }, float = true })
@@ -53,35 +61,29 @@ hl.window_rule({ match = { class = "ticktick" }, workspace = 5 })
 hl.window_rule({ match = { class = "vesktop" }, workspace = 9 })
 hl.window_rule({ match = { class = "zapfast" }, workspace = 10 })
 
--- disable screen sharing for zapfast
+-- no screen share
 hl.window_rule({ match = { class = "zapfast" }, no_screen_share = true })
-
--- don't focus ticktick when open
-hl.window_rule({ match = { class = "ticktick" }, suppress_event = "activatefocus" })
 
 -- idle inhibit
 hl.window_rule({ match = { class = "^(mpv|.+exe|celluloid)$" }, idle_inhibit = "focus" })
 hl.window_rule({ match = { class = "^(zen)$" }, idle_inhibit = "fullscreen" })
 hl.window_rule({ match = { class = "^(zen)$", title = "^(.*YouTube.*)$" }, idle_inhibit = "focus" })
 
--- dim around dialogs
-hl.window_rule({ match = { class = "polkit-gnome-authentication-agent-1" }, dim_around = true })
-hl.window_rule({ match = { class = "zen", title = "^(File Upload)$" }, dim_around = true })
+-- app opacity
+hl.window_rule({
+	name = opacity_rule_name,
+	match = {
+		class = "zen|.*Nautilus|.*pavucontrol|vesktop|ticktick|zapfast|jetbrains-.*",
+		fullscreen = false, -- don't blur fullscreen windows
+	},
+	opacity = config.window_opacity,
+})
 
--- animate walker like app windows
-hl.layer_rule({ match = { namespace = "walker" }, animation = "popin 85%" })
-
--- fade hyprpaper
+-- layer rules
 hl.layer_rule({ match = { namespace = "hyprpaper" }, animation = "fade" })
-
--- fade logout dialog
 hl.layer_rule({ match = { namespace = "logout_dialog" }, animation = "fade" })
-
--- don't animate capture ui
+hl.layer_rule({ match = { namespace = "walker" }, animation = "popin 85%" })
 hl.layer_rule({ match = { namespace = "waytator-capture" }, no_anim = true })
-
--- scroll sensitivity
-hl.window_rule({ match = { class = "org.wezfurlong.wezterm" }, scroll_touchpad = 0.025 })
 
 -- ignore maximize requests from all apps
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
@@ -95,19 +97,5 @@ hl.window_rule({
 	opaque = true,
 	rounding = 10,
 })
-
--- app opacity
-hl.window_rule({
-	name = opacity_rule_name,
-	match = {
-		class = "zen|.*Nautilus|.*pavucontrol|vesktop|ticktick|zapfast|jetbrains-.*",
-		fullscreen = false, -- don't blur fullscreen windows
-	},
-	opacity = config.window_opacity,
-})
-
--- special workspaces
-special("scratch", fraction(0.69, 0.8))
-special("btop", fraction(0.79, 0.82))
 
 return M

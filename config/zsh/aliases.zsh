@@ -37,8 +37,6 @@ man() { command man "$@" | bat -plman }
 alias ns='nh os switch'
 alias nu='nh os switch --update'
 alias gc='nh clean all --optimise'
-alias s='nh search'
-alias ne="nvim $NH_FLAKE"
 
 # zsh
 alias src="source $ZDOTDIR/.zshrc"
@@ -49,19 +47,18 @@ alias ef="nvim $ZDOTDIR/functions.zsh"
 alias anon='unset HISTFILE'
 
 # utils
-alias ai='opencode'
-alias vim='nvim'
+alias v='nvim'
+alias oc='opencode'
 alias leet='nvim leetcode.nvim'
 alias clock='tty-clock -csbtC4'
 alias ld='lazydocker'
 alias lg='lazygit'
 alias t='~/.config/tmux/scripts/sesh.sh'
-alias es='exercism submit'
 alias charge='sudo tlp fullcharge'
-
-# help
-alias -g -- --help='--help 2>&1 | bat -plhelp'
 
 # clipboard
 alias copy='wl-copy'
 alias paste='wl-paste'
+
+# help
+alias -g -- --help='--help 2>&1 | bat -plhelp'

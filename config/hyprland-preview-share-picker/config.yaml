@@ -1,0 +1,8 @@
+stylesheets: [style.css]
+default_page: outputs
+
+# number of clicks to select an output or window
+windows:
+  clicks: 1
+outputs:
+  clicks: 1

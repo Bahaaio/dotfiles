@@ -14,16 +14,30 @@ local function is_touchpad(device)
 end
 
 local function apply_touchpads(enabled)
+	local found = false
 	for _, device in ipairs(hl.get_devices()) do
 		if is_touchpad(device) then
 			hl.device({ name = device.name, enabled = enabled })
+			found = true
 		end
 	end
+	return found
 end
 
 -- devices may not be enumerated yet when the config is first loaded
 hl.on("hyprland.start", function()
-	apply_touchpads(enabled)
+	if apply_touchpads(enabled) then
+		return
+	end
+
+	local attempts = 0
+	local timer
+	timer = hl.timer(function()
+		attempts = attempts + 1
+		if apply_touchpads(enabled) or attempts >= 30 then
+			timer:set_enabled(false)
+		end
+	end, { timeout = 1000, type = "repeat" })
 end)
 
 function M.toggle()

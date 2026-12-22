@@ -19,6 +19,7 @@
     { "action": "shell", "resource": "gh release list *", "effect": "allow" },
 
     { "action": "shell", "resource": "git commit *--amend*", "effect": "ask" },
+    { "action": "shell", "resource": "git rebase *", "effect": "ask" },
     { "action": "shell", "resource": "git reset --hard *", "effect": "ask" },
     { "action": "shell", "resource": "git clean -f*", "effect": "ask" },
     { "action": "shell", "resource": "git branch -D *", "effect": "ask" }

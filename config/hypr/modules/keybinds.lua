@@ -64,7 +64,9 @@ binds({
 	{ mod .. " + T", hl.dsp.group.toggle() },
 	{ mod .. " + G", hl.dsp.group.toggle() },
 	{ mod .. " + P", monitors.toggle, { locked = true } },
+	{ mod .. " + SHIFT + P", monitors.toggle_external_mode, { locked = true } },
 	{ "XF86Display", monitors.toggle, { locked = true } },
+	{ "SHIFT + XF86Display", monitors.toggle_external_mode, { locked = true } },
 	{ mod .. " + SHIFT + F", focus.toggle },
 	{ mod .. " + SHIFT + SPACE", hl.dsp.window.float() },
 

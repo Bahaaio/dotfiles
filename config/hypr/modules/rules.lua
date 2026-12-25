@@ -43,7 +43,7 @@ special("btop", fraction(0.79, 0.82))
 
 -- dialogs and popups
 dialog(".*localsend_app|.*copyq|.*pavucontrol|org.gnome.Settings", fraction(0.47, 0.6))
-dialog("xdg-desktop-portal-gtk|bluetooth", fraction(0.56, 0.6))
+dialog("xdg-desktop-portal-gtk", fraction(0.56, 0.6))
 dialog("dev.faetalize.waytator", fraction(0.6, 0.6))
 
 -- dim-only dialogs

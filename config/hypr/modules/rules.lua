@@ -84,6 +84,7 @@ hl.layer_rule({ match = { namespace = "hyprpaper" }, animation = "fade" })
 hl.layer_rule({ match = { namespace = "logout_dialog" }, animation = "fade" })
 hl.layer_rule({ match = { namespace = "walker" }, animation = "popin 85%" })
 hl.layer_rule({ match = { namespace = "waytator-capture" }, no_anim = true })
+hl.layer_rule({ match = { namespace = "notifications" }, blur = true, ignore_alpha = 0.5 })
 
 -- ignore maximize requests from all apps
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })

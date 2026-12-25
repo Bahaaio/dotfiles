@@ -48,7 +48,7 @@ alias anon='unset HISTFILE'
 
 # utils
 alias v='nvim'
-alias oc='opencode'
+alias oc='opencode --continue'
 alias leet='nvim leetcode.nvim'
 alias clock='tty-clock -csbtC4'
 alias ld='lazydocker'
